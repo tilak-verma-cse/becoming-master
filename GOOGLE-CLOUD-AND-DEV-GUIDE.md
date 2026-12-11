@@ -4,9 +4,9 @@ How to earn verifiable Google Cloud Skill Badges, unlock Google Cloud Arcade swa
 
 ---
 
-## 1. Google Cloud Skills Boost (`cloudskillsboost.google`)
+## 1. Google Cloud Skills / Skills Boost (`skills.google`)
 
-Google Cloud Skills Boost is the official hands-on learning platform for Google Cloud.
+Google Skills (`https://www.skills.google`, formerly `cloudskillsboost.google`) is the official hands-on learning platform for Google Cloud.
 
 ### How It Works
 - **Hands-on Labs**: Spin up temporary, real Google Cloud console/CLI environments to complete guided tasks.
@@ -14,26 +14,29 @@ Google Cloud Skills Boost is the official hands-on learning platform for Google 
 - **Skill Badges**: Earned by completing a quest **plus a timed Challenge Lab** (no step-by-step instructions — you solve real tasks on your own). Skill Badges are verifiable credentials you can share publicly and add to LinkedIn.
 
 ### Setup Steps
-1. Sign up at `https://www.cloudskillsboost.google`.
+1. Sign up at `https://www.skills.google`.
 2. Go to **Profile -> Settings** and enable **Make profile public**.
 3. Save your public profile URL — you will need it for Google Cloud Arcade point tracking and LinkedIn verification.
 4. When you earn a Skill Badge, click **Share -> Add to LinkedIn (Licenses & Certifications)** with the public badge URL as the Credential URL.
 
 ---
 
-## 2. Google Cloud Arcade (`go.cloudskillsboost.google/arcade`)
+## 2. Google Cloud Arcade (`go.skills.google/arcade`)
 
-Google Cloud Arcade is the gamified learning program on Skills Boost where completing labs, trivia, and skill badges earns **Arcade Points** that can be redeemed for **Google Cloud goodies/swag**.
+Google Cloud Arcade is the gamified learning program on Google Skills where completing labs, trivia, and skill badges earns **Arcade Points** that can be redeemed for **Google Cloud goodies/swag**.
 
-### How Arcade Works
-- **Seasonal Cohorts**: Arcade runs in periodic seasons (typically multi-month cohorts).
+### How Arcade Works (2026–2027 Rules)
+- **Seasonal Cohorts**: Full-year season (e.g., 2026 ran `Jan 15 – Dec 31, 2026`), plus mid-year **Arcade Facilitator Program** cohorts (`https://rsvp.withgoogle.com/events/arcade-facilitator`) for bonus milestone points.
 - **Point Sources**:
-  - **Arcade Games** (Level 1 / Level 2 / Level 3 themed lab games)
-  - **Trivia** (weekly/monthly quick lab + quiz challenges)
-  - **Skill Badges** (completing designated Skill Badges often awards bonus Arcade Points, and milestone/facilitator bonuses may apply)
-- **Swag / Goodies Tiers**:
-  - Points unlock progressive milestone tiers commonly structured as **Novice -> Trooper -> Ranger -> Champion -> Legend** (plus the **Arcade Facilitator Program** when active, which adds milestone bonus points).
-  - *Important*: Exact season dates, point thresholds, eligible badges, and swag catalogs change every season — always check the official **Google Cloud Arcade** page (`go.cloudskillsboost.google/arcade`) for the current season's rules and prize counter schedule.
+  - **Arcade Games** (Level 1 / Level 2 / Level 3 themed lab games — `1` Arcade Point per game badge)
+  - **Skill Badges** (`2` Skill Badges = `1` Arcade Point)
+  - **Trivia & Facilitator Milestones** (extra Bonus Points, typically `+5` to `+35`)
+- **2026–2027 Swag / Goodies Tiers** (old `Novice` tier retired):
+  - **Trooper:** `50–74` pts
+  - **Ranger:** `75–94` pts
+  - **Champion:** `95–119` pts
+  - **Legend:** **`120+` pts** *(capped at the first ~2,500 players via the Waterfall System — overflow rolls into Champion)*.
+  - *Important*: Exact season dates, point thresholds, eligible badges, and swag catalogs change each season — always check `https://go.skills.google/arcade` for live rules.
 
 ---
 

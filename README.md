@@ -55,6 +55,7 @@ Your central command center for going from complete C++ beginner to Master-level
 
 ## Workspace Navigation
 
+- **[MASTER-PLAYBOOK.md](MASTER-PLAYBOOK.md)** — **Tilak's Personalized 6-Month Playbook** (Month-by-Month targets, 2026–2027 Google Goodies & Legend-Lock strategy, Vibe-Coder rules)
 - **[Visual Dashboard & Manager](dashboard/index.html)** — Live online at **https://becoming-master.vercel.app** (with Supabase multi-device cloud sync) or locally via `dashboard/index.html`
 - **[ROADMAP.md](ROADMAP.md)** — Complete 6-month Beginner-to-Master roadmap (Month 1 Sprint, Months 2–3 Intermediate, Months 4–6 Master Mode)
 - **[TRACKER.md](TRACKER.md)** — KPI dashboard, 30-day sprint checklist, and upsolve/mistake log

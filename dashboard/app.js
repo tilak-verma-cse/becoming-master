@@ -9,7 +9,7 @@
     { key: "leetcode", label: "LeetCode Solved", handle: "qdHGd9SLKl", url: "https://leetcode.com/u/qdHGd9SLKl/", target: "M1: 50 | M3: 200 | M6: 400", step: 1 },
     { key: "interviewbit", label: "InterviewBit Solved", handle: "tilak-verma_230", url: "https://www.interviewbit.com/profile/tilak-verma_230/", target: "M1: 25 | M3: 120 | M6: 250", step: 1 },
     { key: "cloudBadges", label: "Cloud Skill Badges", handle: "Skills Boost", url: "https://www.skills.google/public_profiles/44908126-9699-4087-bb4d-8995ba315742", target: "M1: 5 | M3: 15 | M6: 25+", step: 1 },
-    { key: "arcadePoints", label: "Arcade Points", handle: "Swag Tiers", url: "https://go.cloudskillsboost.google/arcade", target: "15 -> 85+ pts", step: 1 },
+    { key: "arcadePoints", label: "Arcade Points", handle: "Swag Tiers", url: "https://go.skills.google/arcade", target: "50 -> 120+ pts (Legend)", step: 1 },
     { key: "projects", label: "Projects Shipped", handle: "tilak-verma-cse", url: "https://github.com/tilak-verma-cse", target: "M1: 1 | M3: 3 | M6: 4", step: 1 },
     { key: "streak", label: "Daily Streak", handle: "Days", url: "", target: "M1: 30 | M3: 90 | M6: 180", step: 1 }
   ];
@@ -222,11 +222,10 @@
   ];
 
   var ARCADE_TIERS = [
-    { name: "Novice", pts: 15 },
-    { name: "Trooper", pts: 30 },
-    { name: "Ranger", pts: 45 },
-    { name: "Champion", pts: 65 },
-    { name: "Legend", pts: 85 }
+    { name: "Trooper", pts: 50 },
+    { name: "Ranger", pts: 75 },
+    { name: "Champion", pts: 95 },
+    { name: "Legend", pts: 120 }
   ];
 
   var PROJECT_STATUSES = ["Planned", "Building", "Deployed", "Showcased"];
@@ -284,7 +283,7 @@
         desc: "Advance your next Skill Badge or Google Cloud Arcade points, and add earned badges in Skills Collector.",
         links: [
           { label: "Skills Boost", url: "https://www.skills.google/public_profiles/44908126-9699-4087-bb4d-8995ba315742" },
-          { label: "Google Cloud Arcade", url: "https://go.cloudskillsboost.google/arcade" },
+          { label: "Google Cloud Arcade", url: "https://go.skills.google/arcade" },
           { label: "Google Dev Profile", url: "https://me.developers.google.com/u/105044325233016378111" }
         ]
       },
