@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Becoming Master — Personal Manager &amp; Skills Collector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">BM</div>
+        <div>
+          <div class="brand-title">Becoming Master</div>
+          <div class="brand-sub">Personal Manager v2</div>
+        </div>
+      </div>
+
+      <div class="sidebar-day-pill">
+        <span>Active Mission</span>
+        <strong id="sidebar-day-label">Day 1 / 30</strong>
+      </div>
+
+      <nav class="sidebar-nav" role="tablist" aria-label="Dashboard Sections">
+        <button type="button" class="nav-item active" data-view="today">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Today's Targets
+          </span>
+          <span class="nav-badge" id="nav-badge-today">0/5</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="skills">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Skills Collector
+          </span>
+          <span class="nav-badge" id="nav-badge-skills">0 XP</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="dsa">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            DSA &amp; CP Arena
+          </span>
+          <span class="nav-badge" id="nav-badge-dsa">5</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="projects">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            Projects &amp; Resume
+          </span>
+          <span class="nav-badge" id="nav-badge-projects">0/4</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="plan">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            30-Day &amp; 6-Mo Plan
+          </span>
+          <span class="nav-badge" id="nav-badge-plan">0/30</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="sync-card">
+          <div class="sync-row">
+            <span class="sync-pill" id="sync-status-pill">Local Only</span>
+            <button type="button" class="btn btn-xs btn-primary" id="auth-action-btn">Sign In / Sync</button>
+          </div>
+          <div class="backup-row">
+            <button type="button" class="btn btn-xs btn-ghost" id="export-btn">Export JSON</button>
+            <button type="button" class="btn btn-xs btn-ghost" id="import-btn">Import JSON</button>
+            <input type="file" id="import-file-input" accept="application/json,.json" hidden />
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-canvas">
+      <!-- VIEW 1: TODAY'S TARGETS -->
+      <section id="view-today" class="view-panel active">
+        <div class="page-header">
+          <div>
+            <div class="page-eyebrow">Manager Briefing</div>
+            <h1 class="page-title">Today's Targets</h1>
+            <p class="page-subtitle">What to do, in what order, and exactly where to open it — no rigid timers.</p>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div>
+            <div class="hero-top-row">
+              <label for="day-selector" class="pill pill-cyan">Sprint Day</label>
+              <select id="day-selector" class="day-select" aria-label="Select Sprint Day"></select>
+              <span class="pill pill-violet">Self-Paced Daily Targets</span>
+            </div>
+            <div class="hero-directive" id="hero-directive">Day 1: Compiler setup, C++ syntax, I/O, variables, conditionals</div>
+            <div class="hero-meta" id="hero-next-block-text">Next target: Study &amp; implement Day 1 topic.</div>
+          </div>
+
+          <div class="hero-right">
+            <div class="ring-wrap" aria-label="Daily Targets Progress">
+              <svg viewBox="0 0 112 112">
+                <circle class="ring-bg" cx="56" cy="56" r="46"></circle>
+                <circle class="ring-fg" id="focus-ring-circle" cx="56" cy="56" r="46" stroke-dasharray="289.03" stroke-dashoffset="289.03"></circle>
+              </svg>
+              <div class="ring-center">
+                <div class="ring-value" id="focus-ring-pct">0%</div>
+                <div class="ring-label">Targets Done</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 18px;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Daily Targets (What • Where)</h2>
+              <p class="card-subtitle" id="schedule-progress-sub">0 of 5 targets completed today</p>
+            </div>
+            <button type="button" class="btn btn-xs btn-ghost" id="reset-today-blocks-btn">Reset Today's Targets</button>
+          </div>
+          <div class="timeline" id="daily-timeline"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Live Platform Scorecards</h2>
+              <p class="card-subtitle">Quick update after every session (auto-syncs to Supabase)</p>
+            </div>
+            <span class="pill pill-cyan" id="total-solved-pill">5 Total Solved</span>
+          </div>
+          <div class="platform-grid" id="platform-scorecards"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: SKILLS COLLECTOR -->
+      <section id="view-skills" class="view-panel">
+        <div class="page-header">
+          <div>
+            <div class="page-eyebrow">Mastery Inventory</div>
+            <h1 class="page-title">Skills Collector</h1>
+            <p class="page-subtitle">Collect verified Google badges, track Arcade tiers, and level up concrete skills.</p>
+          </div>
+          <span class="pill pill-emerald" id="mastery-level-pill">Level 1 • 0 XP</span>
+        </div>
+
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="progress-item-head">
+            <span id="xp-bar-title">Overall Mastery XP</span>
+            <span id="xp-bar-numbers">0 / 840 XP</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="xp-bar-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Verified Badges Trophy Case</h2>
+              <p class="card-subtitle" id="trophy-count-sub">7 verified badges collected across Google Developer &amp; Skills Boost</p>
+            </div>
+          </div>
+          <div class="badge-grid" id="trophy-grid" style="margin-bottom: 14px;"></div>
+
+          <form id="add-badge-form" class="form-grid" style="margin-bottom: 0; padding-top: 12px; border-top: 1px solid var(--border);">
+            <div class="field">
+              <label for="badge-name-input">New Badge / Cert Title</label>
+              <input type="text" id="badge-name-input" placeholder="e.g., Develop Serverless Apps on Cloud Run" required />
+            </div>
+            <div class="field">
+              <label for="badge-source-input">Platform</label>
+              <select id="badge-source-input">
+                <option value="Google Cloud Skills Boost">Google Cloud Skills Boost</option>
+                <option value="Google Developer Program">Google Developer Program</option>
+                <option value="Google Cloud Arcade">Google Cloud Arcade</option>
+                <option value="Other Credential">Other Credential</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="badge-date-input">Earned Date</label>
+              <input type="text" id="badge-date-input" placeholder="e.g., Dec 2026" />
+            </div>
+            <div class="field" style="justify-content: flex-end;">
+              <label>&nbsp;</label>
+              <button type="submit" class="btn btn-primary">Collect Badge</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 16px;">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Google Cloud Arcade Swag Tracker</h2>
+                <p class="card-subtitle">Stack Arcade games, trivia, and skill badges for goodies</p>
+              </div>
+              <span class="pill pill-amber" id="arcade-tier-pill">Starting</span>
+            </div>
+            <div class="field" style="max-width: 220px;">
+              <label for="arcade-points-input">Current Arcade Points</label>
+              <input type="number" id="arcade-points-input" min="0" step="1" value="0" />
+            </div>
+            <div class="arcade-tiers" id="arcade-tiers-grid"></div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+              <a class="resource-chip" href="https://www.skills.google/public_profiles/44908126-9699-4087-bb4d-8995ba315742" target="_blank" rel="noopener noreferrer">Skills Boost Profile</a>
+              <a class="resource-chip" href="https://go.cloudskillsboost.google/arcade" target="_blank" rel="noopener noreferrer">Google Cloud Arcade</a>
+              <a class="resource-chip" href="https://me.developers.google.com/u/105044325233016378111" target="_blank" rel="noopener noreferrer">Google Dev Profile</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recommended Cloud Skill Badge Path</h2>
+                <p class="card-subtitle" id="cloud-badges-summary">0 / 10 completed</p>
+              </div>
+            </div>
+            <div class="progress-track" style="margin-bottom: 10px;">
+              <div class="progress-fill emerald" id="cloud-badges-bar" style="width: 0%"></div>
+            </div>
+            <ul class="roadmap-list" id="cloud-badges-list"></ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Interactive Skill Matrix</h2>
+              <p class="card-subtitle">Click any skill chip to cycle: Locked -> Learning (+10 XP) -> Practiced (+20 XP) -> Mastered (+30 XP)</p>
+            </div>
+          </div>
+          <div id="skill-matrix-container"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: DSA & CP ARENA -->
+      <section id="view-dsa" class="view-panel">
+        <div class="page-header">
+          <div>
+            <div class="page-eyebrow">Competitive &amp; Interview Prep</div>
+            <h1 class="page-title">DSA &amp; CP Arena</h1>
+            <p class="page-subtitle">Direct problem queues, milestone pacing, and your mandatory upsolve log.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Where to Practice Today (Direct Links)</h2>
+              <p class="card-subtitle">One click straight to the exact problem sets and references</p>
+            </div>
+          </div>
+          <div class="resource-chips">
+            <a class="resource-chip" href="https://codeforces.com/problemset?tags=800-900" target="_blank" rel="noopener noreferrer">Codeforces 800–900 Problemset</a>
+            <a class="resource-chip" href="https://codeforces.com/contests" target="_blank" rel="noopener noreferrer">Codeforces Contests</a>
+            <a class="resource-chip" href="https://codeforces.com/profile/mythicaltilak" target="_blank" rel="noopener noreferrer">My CF (mythicaltilak)</a>
+            <a class="resource-chip" href="https://leetcode.com/problemset/?difficulty=EASY" target="_blank" rel="noopener noreferrer">LeetCode Easy Queue</a>
+            <a class="resource-chip" href="https://leetcode.com/u/qdHGd9SLKl/" target="_blank" rel="noopener noreferrer">My LeetCode Profile</a>
+            <a class="resource-chip" href="https://www.interviewbit.com/courses/programming/" target="_blank" rel="noopener noreferrer">InterviewBit Programming Track</a>
+            <a class="resource-chip" href="https://neetcode.io/roadmap" target="_blank" rel="noopener noreferrer">NeetCode Roadmap</a>
+            <a class="resource-chip" href="https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/" target="_blank" rel="noopener noreferrer">Striver A2Z Sheet</a>
+            <a class="resource-chip" href="https://en.cppreference.com/w/cpp/container" target="_blank" rel="noopener noreferrer">C++ STL Reference</a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Problem Volume Milestones</h2>
+              <p class="card-subtitle">Combined Codeforces + LeetCode + InterviewBit solved</p>
+            </div>
+          </div>
+          <div class="progress-stack" id="milestone-progress-stack"></div>
+        </div>
+
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Log a Problem / Mistake</h2>
+              <p class="card-subtitle">Anything that took &gt;45m or failed WA/TLE belongs here</p>
+            </div>
+          </div>
+          <form id="upsolve-form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="up-platform">Platform</label>
+                <select id="up-platform" required>
+                  <option value="Codeforces">Codeforces</option>
+                  <option value="LeetCode">LeetCode</option>
+                  <option value="InterviewBit">InterviewBit</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="up-problem">Problem Name / ID</label>
+                <input type="text" id="up-problem" placeholder="e.g., CF 4A / Two Sum" required />
+              </div>
+              <div class="field">
+                <label for="up-topic">Topic</label>
+                <input type="text" id="up-topic" placeholder="e.g., Hashing, Binary Search" required />
+              </div>
+              <div class="field">
+                <label for="up-difficulty">Difficulty</label>
+                <input type="text" id="up-difficulty" placeholder="e.g., 800 / Easy" required />
+              </div>
+              <div class="field field-full">
+                <label for="up-trick">Key Trick / Mistake</label>
+                <input type="text" id="up-trick" placeholder="What insight unlocked it or what edge case failed?" required />
+              </div>
+            </div>
+            <div class="toolbar" style="margin-bottom: 0;">
+              <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.84rem; cursor: pointer;">
+                <input type="checkbox" class="check-box" id="up-revisit" checked />
+                Needs Revisit (re-solve in 3–7 days)
+              </label>
+              <button type="submit" class="btn btn-primary">Add to Upsolve Log</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <h2 class="card-title">Upsolve &amp; Mistake Log</h2>
+              <p class="card-subtitle" id="upsolve-count-text">0 entries</p>
+            </div>
+            <div class="filter-group">
+              <select id="upsolve-platform-filter" class="btn btn-xs" aria-label="Filter by platform">
+                <option value="ALL">All Platforms</option>
+                <option value="Codeforces">Codeforces</option>
+                <option value="LeetCode">LeetCode</option>
+                <option value="InterviewBit">InterviewBit</option>
+              </select>
+              <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; cursor: pointer;">
+                <input type="checkbox" class="check-box" id="upsolve-revisit-filter" />
+                Needs Revisit Only
+              </label>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Platform</th>
+                  <th>Problem</th>
+                  <th>Topic</th>
+                  <th>Difficulty</th>
+                  <th>Key Trick / Mistake</th>
+                  <th class="text-center">Revisit?</th>
+                  <th class="text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody id="upsolve-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: PROJECTS & RESUME -->
+      <section id="view-projects" class="view-panel">
+        <div class="page-header">
+          <div>
+            <div class="page-eyebrow">Ship &amp; Proof of Work</div>
+            <h1 class="page-title">Projects &amp; Resume Manager</h1>
+            <p class="page-subtitle">Manage your 4-project portfolio pipeline and build ATS-ready resume bullets.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="copy-resume-skills-btn">Copy Mastered Skills for Resume</button>
+        </div>
+
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Project Pipeline</h2>
+              <p class="card-subtitle">Click status pill to advance: Planned -> Building -> Deployed -> Showcased</p>
+            </div>
+            <a class="resource-chip" href="https://github.com/tilak-verma-cse" target="_blank" rel="noopener noreferrer">GitHub (tilak-verma-cse)</a>
+          </div>
+          <div class="grid-2" id="projects-grid" style="margin-bottom: 14px;"></div>
+
+          <form id="add-project-form" class="form-grid" style="margin-bottom: 0; padding-top: 12px; border-top: 1px solid var(--border);">
+            <div class="field">
+              <label for="proj-title-input">Add Custom Project</label>
+              <input type="text" id="proj-title-input" placeholder="Project Name" required />
+            </div>
+            <div class="field">
+              <label for="proj-phase-input">Target Phase</label>
+              <input type="text" id="proj-phase-input" placeholder="e.g., Month 2" required />
+            </div>
+            <div class="field">
+              <label for="proj-stack-input">Tech Stack</label>
+              <input type="text" id="proj-stack-input" placeholder="e.g., C++20 / Cloud Run / Supabase" required />
+            </div>
+            <div class="field" style="justify-content: flex-end;">
+              <label>&nbsp;</label>
+              <button type="submit" class="btn btn-primary">Add Project</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">ATS Resume Readiness Checklist</h2>
+                <p class="card-subtitle">High-signal items before applying</p>
+              </div>
+            </div>
+            <ul class="roadmap-list" id="resume-checklist-container"></ul>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Resume Bullet Bank</h2>
+                <p class="card-subtitle">Impact-driven bullets ready to paste into your resume</p>
+              </div>
+            </div>
+            <form id="add-bullet-form" style="display: flex; gap: 8px; margin-bottom: 12px;">
+              <input type="text" id="bullet-input" placeholder="Action verb + what you built + measurable result..." required style="flex:1; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.84rem;" />
+              <button type="submit" class="btn btn-primary btn-xs">Add</button>
+            </form>
+            <div class="stack-16" id="resume-bullets-list" style="gap: 8px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: 30-DAY & 6-MONTH PLAN -->
+      <section id="view-plan" class="view-panel">
+        <div class="page-header">
+          <div>
+            <div class="page-eyebrow">Full Syllabus</div>
+            <h1 class="page-title">30-Day Sprint &amp; 6-Month Plan</h1>
+            <p class="page-subtitle">Your complete roadmap from C++ beginner to Master Mode.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 18px;">
+          <div class="toolbar">
+            <div>
+              <h2 class="card-title">30-Day Holiday Sprint Checklist</h2>
+              <p class="card-subtitle" id="sprint-summary-text">0 of 30 days completed</p>
+            </div>
+            <div class="filter-group">
+              <button type="button" class="btn btn-xs btn-ghost sprint-filter-btn active" data-filter="all">All (30)</button>
+              <button type="button" class="btn btn-xs btn-ghost sprint-filter-btn" data-filter="incomplete">Incomplete</button>
+              <button type="button" class="btn btn-xs btn-ghost sprint-filter-btn" data-filter="completed">Completed</button>
+            </div>
+          </div>
+          <div class="progress-track" style="margin-bottom: 14px;">
+            <div class="progress-fill emerald" id="sprint-progress-bar" style="width: 0%"></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Primary DSA / C++ Focus</th>
+                  <th class="text-center">C++ / DSA</th>
+                  <th class="text-center">Cloud / Skills</th>
+                  <th class="text-center">Project / GitHub</th>
+                  <th class="text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody id="sprint-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="stack-16" id="roadmap-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <div class="card-header" style="margin-bottom: 4px;">
+        <div>
+          <h2 class="card-title" id="auth-modal-title">Cloud Sync Account</h2>
+          <p class="card-subtitle">Sync across laptop &amp; phone via Supabase</p>
+        </div>
+        <button type="button" class="btn btn-xs btn-ghost" id="auth-close-btn" aria-label="Close">Close</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="mode-btn active" id="auth-tab-signin" data-auth-mode="signin">Sign In</button>
+        <button type="button" class="mode-btn" id="auth-tab-signup" data-auth-mode="signup">Create Account</button>
+      </div>
+
+      <form id="auth-form">
+        <div class="field" style="margin-bottom: 10px;">
+          <label for="auth-email">Email</label>
+          <input type="email" id="auth-email" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+        <div class="field" style="margin-bottom: 14px;">
+          <label for="auth-password">Password (min 6 chars)</label>
+          <input type="password" id="auth-password" placeholder="Choose a strong password" minlength="6" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary" id="auth-submit-btn" style="width: 100%;">Sign In</button>
+      </form>
+
+      <div class="auth-message" id="auth-message"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

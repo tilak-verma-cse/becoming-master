@@ -1,0 +1,17 @@
+# Compiled C++ binaries & object files
+*.exe
+*.out
+*.o
+*.obj
+*.pdb
+
+# Temporary competitive programming I/O files
+input.txt
+output.txt
+error.txt
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
